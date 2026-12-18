@@ -80,18 +80,22 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
-
----
+- Une branche par tâche (`feature/...`), puis une Pull Request vers `main` relue par l'autre : on ne travaille jamais directement sur `main`, pour éviter les conflits de merge.
+- Un fichier par personne : A écrit `src/Validation.php` (R1, R2) et la route `POST /reserver` dans `public/index.php` ; B écrit `src/Disponibilite.php` (R3, R4).
+- Contrat entre nos fonctions : chaque règle renvoie `null` si tout va bien, ou un message d'erreur qui commence par le numéro de la règle R3.
+- La date du jour vient du champ `date_jour` du formulaire (valeur de test 2026-03-02) ; si elle est invalide, la route reprend 2026-03-02 pour ne pas planter.
+- Un refus n'enregistre rien : l'`INSERT` n'est exécuté que si aucune règle n'a renvoyé de message.
+- Difficultés : le dépôt Git était dans le dossier parent du projet (mauvais chemins dans les commandes), un `git add` oublié avant un commit, et GitHub refuse le mot de passe (il faut un jeton d'accès personnel).
 
 ## Réponses aux questions de réflexion
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur (champ « nombre », champ « date ») se contournent facilement : on peut modifier la page avec l'inspecteur, envoyer une requête avec `curl`, ou utiliser un navigateur qui ne les applique pas. Le serveur reçoit toujours du texte libre et ne peut pas savoir qui l'a envoyé. Il doit donc tout revérifier lui-même avant d'écrire dans la base ; le contrôle du navigateur n'est qu'un confort pour l'utilisateur.
 
+2. La règle est appliquée dans la requête SQL de `Disponibilite::verifierDisponibilite` (R4), avec la condition `statut = 'confirmee'` : seules les réservations confirmées sont additionnées. Si on l'oubliait, la réservation annulée n° 4 (50 couverts le 10 mars) serait comptée, et le 2026-03-10 paraîtrait à 130 couverts au lieu de 80. Mme Hanta verrait des jours « complets » alors qu'il reste de la place, et refuserait des clients à tort (le cas N1-22 serait refusé alors qu'il doit être accepté).
+
+3. L'ordre fixe rend le message prévisible, et chaque règle peut supposer que les précédentes sont satisfaites. R3 et R4 calculent avec les dates et avec le nombre de couverts : si R2 n'a pas déjà vérifié que les dates existent et que R1 a vérifié que les couverts sont un entier, R3 et R4 pourraient donner des erreurs PHP ou de faux résultats. Exemple : la saisie « couverts = 51 » avec « début = 2026-03-03 » viole R1 (51 est trop grand) et R3 (le début est dans moins de 2 jours) ; c'est R1 qui s'affiche, car elle est vérifiée en premier. Le client corrige d'abord R1, puis découvre R3 à l'envoi suivant.
 ### Niveau 2
 
 1. 
