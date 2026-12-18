@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Database;
 use App\Disponibilite;
 use App\Validation;
+use App\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -66,6 +67,22 @@ Flight::route('POST /reserver', function () {
         'type' => $erreur === null ? 'succes' : 'erreur',
         'saisie' => $erreur === null ? [] : $donnees,
         'dateJour' => $dateJour,
+    ]);
+});
+Flight::route('POST /annuler/@id', function (string $id) {
+    $pdo = Database::connexion();
+    $donnees = Flight::request()->data->getData();
+    $dateJour = (string) ($donnees['date_jour'] ?? '');
+
+    [$reussi, $message] = Annulation::annuler($pdo, $id, $dateJour);
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $message,
+        'type' => $reussi ? 'succes' : 'erreur',
+        'saisie' => [],
+        'dateJour' => Validation::lireDate($dateJour) !== null ? $dateJour : '2026-03-02',
     ]);
 });
 
