@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | 2026-12-18 | T2 : validation R1 et R2 (src/Validation.php) | f959110 | N1-01 à N1-14 | B |
 | 2026-12-18 | T1 : route POST /reserver (public/index.php) | 10f146a | N1-09, N1-14 cas acceptés, réservation enregistrée avec montant 0 | |
-| 2026-12-18 | T6 : route POST /annuler/@id et R8 (src/Annulation.php, public/index.php) | [hash T6] | N2-10 à N2-19 |  |
+| 2026-12-18 | T6 : route POST /annuler/@id et R8 (src/Annulation.php, public/index.php) | 80dd123 | N2-10 à N2-19 |  |
 | 2026-12-18 | Relecture de T5 (R5, R6, R7, code de Kevin) |  80dd123| N2-01 à N2-09 |  |
 | 2026-12-18 | T7 : jeux d'essai niveau 2 et réponses de NOTES.md |  | N2-01 à N2-19 | |
 | 2026-12-18 | T8 : journaux, étiquette niveau-2, vérification du dépôt |  |  N2-01 à N2-19| |
