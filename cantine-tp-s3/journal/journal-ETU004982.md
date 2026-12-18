@@ -22,7 +22,7 @@ Une ligne par tâche (ou par correction importante).
 |---|---|---|---|---|
 | 2026-12-18 | T3 : R3 (délai) et R4 (disponibilité), fichier `src/Disponibilite.php` | b4266df | N1-16, N1-17 (R3) ; N1-18 à N1-24 (R4). Vérifiés au niveau des fonctions avec un script de test local (non commité). Test via le formulaire à refaire quand `POST /reserver` de A sera fusionnée. | En attente : PR n° 1 relue par A (tosiniainasam03-droid) |
 | 2026-12-18 | Relecture de la PR n° 2 de A (T1/T2) | | | À compléter après ma relecture |
-| 2026-12-18|T5 : R5, R6, R7 (calcul du montant, enregistrement et message) |(à compléter après commit) |N2-01 à N2-09 (à vérifier après intégration / test) | En attente : relecture par A (RAMANTSOA Tokiniaina Samuel)|
+| 2026-12-18|T5 : R5, R6, R7 (calcul du montant, enregistrement et message) |daa6e6c|N2-01 à N2-09 (à vérifier après intégration / test) | En attente : relecture par A (RAMANTSOA Tokiniaina)|
 | | | | | |
 
 ## Difficultés rencontrées
