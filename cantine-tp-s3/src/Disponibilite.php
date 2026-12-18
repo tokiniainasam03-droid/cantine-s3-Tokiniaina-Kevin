@@ -11,7 +11,13 @@ use PDO;
 final class Disponibilite
 {
     public const DELAI_MINIMUM = 2;      
+<<<<<<< HEAD
     public const CAPACITE_JOUR = 120;     
+=======
+     // jours entre la date du jour et le début
+    public const CAPACITE_JOUR = 120;     
+    // couverts max par jour
+>>>>>>> origin/main
 
    
     public static function verifierDelai(string $debut, string $dateJour): ?string
