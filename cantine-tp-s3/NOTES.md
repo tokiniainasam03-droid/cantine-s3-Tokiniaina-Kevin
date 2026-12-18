@@ -98,6 +98,16 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 3. L'ordre fixe rend le message prévisible, et chaque règle peut supposer que les précédentes sont satisfaites. R3 et R4 calculent avec les dates et avec le nombre de couverts : si R2 n'a pas déjà vérifié que les dates existent et que R1 a vérifié que les couverts sont un entier, R3 et R4 pourraient donner des erreurs PHP ou de faux résultats. Exemple : la saisie « couverts = 51 » avec « début = 2026-03-03 » viole R1 (51 est trop grand) et R3 (le début est dans moins de 2 jours) ; c'est R1 qui s'affiche, car elle est vérifiée en premier. Le client corrige d'abord R1, puis découvre R3 à l'envoi suivant.
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Les nombres à virgule sont stockés en binaire et ne représentent pas
+   exactement 0,1 ou 0,2. En PHP, `0.1 + 0.2 == 0.3` donne `false`, car
+   la somme vaut `0.30000000000000004`. Avec des entiers en Ariary, les
+   calculs d'argent sont exacts.
+
+2. Marquer « annulée » garde l'historique. Une suppression ferait perdre
+   le montant d'origine et le remboursement versé (ainsi que la date
+   d'annulation). Le statut suffit à libérer les places, car R4 ignore
+   les réservations annulées.
+
+3. Avec la date en paramètre, les tests donnent toujours le même résultat,
+   et on peut essayer les cas limites (écarts de 2, 3 ou 7 jours) sans
+   changer l'heure de la machine.
