@@ -9,6 +9,7 @@
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-18 | Claude (Anthropic) | Méthode de travail Git à deux sur le même projet (conflits au merge) | Gardée : une branche par tâche, un fichier par personne, pull avant de pousser | Appliquée dans notre dépôt (branche feature/t1-t2-reserver) | aucun (conseil) |
 | 2 | 2026-12-18 | Claude (Anthropic) | Répartition A/B du niveau 1 et code de src/Validation.php (R1, R2) | Gardée| jeux d'essai N1-01 à N1-14 passés dans le navigateur  | f959110 |
+| 3 | 2026-12-18 | Claude (Anthropic) | Code de src/Annulation.php et de la route POST /annuler/@id (R8) | [gardée / modifiée : ce que tu as changé] | [jeux d'essai N2-10 à N2-19 passés dans le navigateur] | 80dd123 |
 
 
 
