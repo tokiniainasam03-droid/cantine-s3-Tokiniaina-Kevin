@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | RAMANANTSOA Tokiniaina Eric Samoelina | ETU004956 | tokiniainasam03-droid |
+| Étudiant B | RAKOTOMALALA Henintsoa Kevin | ETU4982 | kevinrakoto52-a11y |
+Adresse du dépôt public : https://github.com/tokiniainasam03-droid/cantine-s3-Tokiniaina-Kevin
 
-Adresse du dépôt public : 
 
 ---
 
